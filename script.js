@@ -37,6 +37,9 @@ let frame = 0;
 let score = 0;
 let gameRunning = false;
 let winning = false;
+let hugging = false;
+let hugProgress = 0;
+let hearts = [];
 
 // Start
 function startGame() {
@@ -84,6 +87,18 @@ function drawHeart(x, y, size, color) {
   ctx.fill();
 }
 
+function createHearts(x, y) {
+  for (let i = 0; i < 15; i++) {
+    hearts.push({
+      x: x,
+      y: y,
+      size: Math.random() * 6 + 4,
+      speedX: (Math.random() - 0.5) * 3,
+      speedY: -Math.random() * 3,
+      life: 60
+    });
+  }
+}
 // Movement
 function movePlayer() {
   if (keys["ArrowUp"]) player.y -= player.speed;
@@ -138,25 +153,74 @@ function gameLoop() {
 
   // WIN
   if (score > 1200 && !winning) {
-    winning = true;
+  winning = true;
+}
+
+if (winning) {
+  let targetX = 600;
+  let targetY = 150;
+
+  // Move player toward gf
+  player.x += (targetX - player.x) * 0.03;
+  player.y += (targetY - player.y) * 0.03;
+
+  // Draw gf
+  ctx.drawImage(gfImg, targetX, targetY, 80, 80);
+
+  // When close → start hugging
+  if (!hugging && Math.abs(player.x - targetX) < 10) {
+    hugging = true;
+    createHearts(targetX + 40, targetY + 40);
   }
 
-  if (winning) {
-    // move player toward gf
-    let targetX = 600;
-    let targetY = 150;
+  // Hug animation
+  if (hugging) {
+    hugProgress += 0.02;
 
-    player.x += (targetX - player.x) * 0.02;
-    player.y += (targetY - player.y) * 0.02;
+    let scale = 1 + Math.sin(hugProgress * 5) * 0.1;
 
-    ctx.drawImage(gfImg, targetX, targetY, 80, 80);
+    ctx.save();
+    ctx.translate(targetX + 40, targetY + 40);
+    ctx.scale(scale, scale);
 
-    if (Math.abs(player.x - targetX) < 5 && Math.abs(player.y - targetY) < 5) {
+    // Draw both together
+    ctx.drawImage(playerImg, -40, -40, 80, 80);
+    ctx.drawImage(gfImg, 0, -40, 80, 80);
+
+    ctx.restore();
+
+    // Text
+    ctx.fillStyle = "pink";
+    ctx.font = "30px Arial";
+    ctx.fillText("Together Forever ❤️", 250, 80);
+
+    // End game after animation
+    if (hugProgress > 3) {
       gameRunning = false;
       winScreen.classList.remove("hidden");
     }
   }
+}
+  hearts.forEach((h, i) => {
+  h.x += h.speedX;
+  h.y += h.speedY;
+  h.life--;
+
+  ctx.fillStyle = "pink";
+  ctx.beginPath();
+  ctx.arc(h.x, h.y, h.size, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (h.life <= 0) hearts.splice(i, 1);
+});
 
   frame++;
   requestAnimationFrame(gameLoop);
+}
+function startMove(key) {
+  keys[key] = true;
+}
+
+function stopMove(key) {
+  keys[key] = false;
 }
