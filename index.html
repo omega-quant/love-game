@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Runner ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HOME SCREEN -->
+<div id="startScreen" class="screen">
+  <h1>❤️ Love Runner ❤️</h1>
+  <p>Fly to your love, avoid heartbreaks 💔</p>
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="score">Score: 0</div>
+</div>
+
+<!-- CANVAS -->
+<canvas id="gameCanvas"></canvas>
+
+<!-- GAME OVER -->
+<div id="gameOverScreen" class="screen hidden">
+  <h1>💔 Game Over</h1>
+  <button onclick="restartGame()">Restart</button>
+</div>
+
+<!-- WIN -->
+<div id="winScreen" class="screen hidden">
+  <h1>💖 You Met Your Love 💖</h1>
+  <button onclick="restartGame()">Play Again</button>
+</div>
+
+<!-- MOBILE CONTROLS -->
+<div id="controls">
+  <button onclick="pressKey('ArrowUp')">⬆</button>
+  <div>
+    <button onclick="pressKey('ArrowLeft')">⬅</button>
+    <button onclick="pressKey('ArrowDown')">⬇</button>
+    <button onclick="pressKey('ArrowRight')">➡</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
