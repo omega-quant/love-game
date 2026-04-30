@@ -54,41 +54,67 @@ button {
 }
 
 /* MOBILE CONTROLS */
+/* MOBILE CONTROLS - PRO VERSION */
 #controls {
   position: fixed;
-  bottom: 20px;
-  width: 100%;
+  bottom: 25px;
+  left: 20px;
+  z-index: 50;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 /* Row layout */
 .row {
   display: flex;
-  gap: 15px;
+  gap: 12px;
 }
 
 /* Buttons */
 #controls button {
-  width: 70px;
-  height: 70px;
-  font-size: 28px;
+  width: 85px;
+  height: 85px;
+  font-size: 32px;
+
   border-radius: 50%;
   border: none;
-  background: rgba(255, 105, 180, 0.8);
+
+  background: rgba(255, 105, 180, 0.75);
   color: white;
-  box-shadow: 0 0 15px pink;
-  cursor: pointer;
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(255,105,180,0.6);
+
+  transition: 0.15s;
 }
 
 /* Press effect */
 #controls button:active {
-  transform: scale(0.9);
+  transform: scale(0.88);
   background: hotpink;
 }
 
+/* Better spacing for layout */
+#controls .row:nth-child(2) {
+  margin-top: 5px;
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 600px) {
+  #controls button {
+    width: 95px;
+    height: 95px;
+    font-size: 36px;
+  }
+
+  #controls {
+    bottom: 30px;
+    left: 15px;
+  }
+}
 /* Responsive (bigger for small screens) */
 @media (max-width: 600px) {
   #controls button {
