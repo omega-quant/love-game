@@ -34,13 +34,15 @@
   <button onclick="restartGame()">Play Again</button>
 </div>
 
-<!-- MOBILE CONTROLS -->
 <div id="controls">
-  <button onclick="pressKey('ArrowUp')">⬆</button>
-  <div>
-    <button onclick="pressKey('ArrowLeft')">⬅</button>
-    <button onclick="pressKey('ArrowDown')">⬇</button>
-    <button onclick="pressKey('ArrowRight')">➡</button>
+  <div class="row">
+    <button ontouchstart="startMove('ArrowUp')" ontouchend="stopMove('ArrowUp')">⬆</button>
+  </div>
+
+  <div class="row">
+    <button ontouchstart="startMove('ArrowLeft')" ontouchend="stopMove('ArrowLeft')">⬅</button>
+    <button ontouchstart="startMove('ArrowDown')" ontouchend="stopMove('ArrowDown')">⬇</button>
+    <button ontouchstart="startMove('ArrowRight')" ontouchend="stopMove('ArrowRight')">➡</button>
   </div>
 </div>
 
